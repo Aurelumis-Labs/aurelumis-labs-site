@@ -1,0 +1,3 @@
+# rule id	action	note
+# Tune accepted findings here, with a reason. Everything else fails the PR.
+10055	IGNORE	CSP style-src allows unsafe-inline because inline SVG diagrams carry their own style blocks

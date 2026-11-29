@@ -1,0 +1,19 @@
+{
+  "name": "aurelumis-labs-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurelumis Labs portfolio, built and deployed as code",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "html-validate dist/index.html",
+    "guard": "node scripts/content-guard.mjs src dist",
+    "test": "node --test tests/*.test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "npm run build && npm run lint && npm run guard && npm test"
+  },
+  "devDependencies": {
+    "html-validate": "^9.0.0"
+  }
+}

@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
+import { test, before } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { build } from '../scripts/build.mjs';
+import { guard, scanText, BUILT_IN } from '../scripts/content-guard.mjs';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+let html;
+before(async () => {
+  await build();
+  html = await readFile(join(root, 'dist', 'index.html'), 'utf8');
+});
+
+test('build output has no unresolved include markers', () => {
+  assert.equal(/<!-- include:/.test(html), false);
+});
+
+test('all five diagrams are inlined with accessible titles', () => {
+  const svgs = html.match(/<svg\b[^>]*role="img"/g) ?? [];
+  assert.ok(svgs.length >= 5, `expected >= 5 role=img svgs, got ${svgs.length}`);
+});
+
+test('ids are unique after de-duplicating shared SVG definitions', () => {
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+  const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
+  assert.deepEqual([...new Set(dupes)], []);
+});
+
+test('no inline scripts or inline event handlers (required by the CSP)', () => {
+  assert.equal(/<script(?![^>]*\ssrc=)[^>]*>/.test(html), false, 'inline <script> found');
+  assert.equal(/\son[a-z]+\s*=\s*["']/i.test(html.replace(/<svg[\s\S]*?<\/svg>/g, '')), false, 'inline handler found');
+});
+
+test('only same-origin scripts are loaded', () => {
+  for (const m of html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)) assert.ok(m[1].startsWith('/'), `external script ${m[1]}`);
+});
+
+test('every local href/src points at a file in dist', () => {
+  const refs = [...html.matchAll(/(?:href|src)="(\/[^"#?]*)"/g)].map((m) => m[1]).filter((r) => r !== '/');
+  for (const r of refs) assert.ok(existsSync(join(root, 'dist', r)), `missing ${r}`);
+});
+
+test('resume download link is a real file, not a script-generated blob', () => {
+  assert.match(html, /href="\/assets\/Avinash_Padaki_Resume\.pdf"[^>]*data-resume/);
+});
+
+test('netlify.toml serves the required security headers', async () => {
+  const t = await readFile(join(root, 'netlify.toml'), 'utf8');
+  for (const h of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Strict-Transport-Security', 'Permissions-Policy']) {
+    assert.ok(t.includes(h), `missing ${h}`);
+  }
+  assert.match(t, /script-src 'self'/);
+  assert.match(t, /frame-ancestors 'none'/);
+  assert.equal(/script-src[^;]*unsafe-inline/.test(t), false);
+});
+
+test('content guard passes on the real site', async () => {
+  assert.deepEqual(await guard([join(root, 'src'), join(root, 'dist')]), []);
+});
+
+test('content guard catches planted secrets and identifiers (negative tests)', () => {
+  const planted = [
+    'token: ghp_' + 'a'.repeat(36),
+    'id 12345678-1234-1234-1234-123456789abc',
+    'subnet 10.20.30.40',
+    '-----BEGIN PRIVATE KEY-----',
+    'nfp_' + 'b'.repeat(24),
+  ];
+  for (const p of planted) assert.ok(scanText(p, BUILT_IN).length > 0, `not caught: ${p}`);
+});
+
+test('private term list from the environment is honoured', () => {
+  const rules = [['Private term list', /secretclientname/i]];
+  assert.equal(scanText('mentions SecretClientName here', rules).length, 1);
+});
