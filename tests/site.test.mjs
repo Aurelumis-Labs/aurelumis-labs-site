@@ -76,3 +76,9 @@ test('private term list from the environment is honoured', () => {
   const rules = [['Private term list', /secretclientname/i]];
   assert.equal(scanText('mentions SecretClientName here', rules).length, 1);
 });
+
+test('build stamp placeholders are replaced and repo link present', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  assert.ok(!html.includes('{{BUILD_'));
+  assert.ok(html.includes('github.com/Aurelumis-Labs/aurelumis-labs-site'));
+});

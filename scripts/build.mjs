@@ -37,6 +37,9 @@ export async function build() {
     html = html.replace(m[0], svg.trim());
   }
   html = dedupeSvgDefs(html);
+  const sha = (process.env.GITHUB_SHA || 'local').slice(0, 7);
+  const date = new Date().toISOString().slice(0, 10);
+  html = html.replaceAll('{{BUILD_SHA}}', sha).replaceAll('{{BUILD_DATE}}', date);
   await writeFile(join(dist, 'index.html'), html);
   for (const f of ['styles.css', 'main.js', 'robots.txt', 'sitemap.xml']) {
     await cp(join(src, f), join(dist, f));
