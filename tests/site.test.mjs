@@ -122,3 +122,35 @@ test('image assets carry no embedded provenance or camera metadata (EXIF, XMP, C
     }
   }
 });
+
+test('theme toggle: button present, theme.js is an external blocking script in <head>', () => {
+  assert.match(html, /<button[^>]*id="themeToggle"[^>]*aria-pressed=/);
+  const head = html.split('</head>')[0];
+  assert.match(head, /<script src="\/theme\.js"><\/script>/, 'theme.js must be a plain blocking script in <head>');
+  assert.equal(/<script src="\/theme\.js"[^>]*(defer|async)/.test(head), false);
+});
+
+test('theme toggle: every hex colour used by the diagrams has a light-theme mapping', async () => {
+  const { isMapped } = await import('../scripts/theme-palette.mjs');
+  const { readdir } = await import('node:fs/promises');
+  const dir = join(root, 'src', 'diagrams');
+  const unmapped = new Set();
+  for (const f of await readdir(dir)) {
+    const svg = await readFile(join(dir, f), 'utf8');
+    for (const m of svg.matchAll(/#[0-9a-fA-F]{6}\b/g)) {
+      const hex = m[0].toLowerCase();
+      // bright text/accent colours are mapped; very light or white tints on dark shapes are intentionally kept
+      const lum = [1, 3, 5].reduce((s, i) => s + parseInt(hex.slice(i, i + 2), 16), 0) / 3;
+      if (!isMapped(hex) && lum < 200) unmapped.add(`${f}:${hex}`);
+    }
+  }
+  assert.deepEqual([...unmapped], [], 'add these colours to scripts/theme-palette.mjs');
+});
+
+test('theme toggle: light overrides are generated and the page stays inline-style free', async () => {
+  const css = await readFile(join(root, 'dist', 'inline.css'), 'utf8');
+  assert.match(css, /html\[data-theme="light"\]/);
+  const styles = await readFile(join(root, 'dist', 'styles.css'), 'utf8');
+  assert.match(styles, /html\[data-theme="light"\]\{[^}]*color-scheme:light/);
+  assert.equal(/<style\b/.test(html) || /\sstyle=/.test(html), false);
+});
