@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aurelumis-labs.netlify.app/sitemap.xml

@@ -1,0 +1,186 @@
+<svg class="dg dgB" viewBox="0 0 1240 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="dgBT dgBD" font-family="inherit"><title id="dgBT">Performance and observability baseline</title><desc id="dgBD">Pipelines with approval gates run a load generator from an on-premises zone against a shared test deployment. Metrics leave over outbound HTTPS only to an ingest collector in cloud container apps, then an all-in-one observability stack with a persistent dashboard database. Secrets come from a key vault. Database metrics and a host collector are planned.</desc><defs>
+<symbol id="d-terminal" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8"/></symbol>
+<symbol id="d-agent" viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M19 17v4M17 19h4"/></symbol>
+<symbol id="d-inspect" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></symbol>
+<symbol id="d-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+<symbol id="d-registry" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="d-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="d-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="d-pipeline" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></symbol>
+<symbol id="d-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-4 5-10 7.5"/></symbol>
+<symbol id="d-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+<symbol id="d-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></symbol>
+<symbol id="d-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+<symbol id="d-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18z"/></symbol>
+<symbol id="d-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></symbol>
+<symbol id="d-workflow" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></symbol>
+<symbol id="d-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3 3 7 3s7-1.3 7-3"/></symbol>
+<symbol id="d-route" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 8v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8M12 14v3"/></symbol>
+<symbol id="d-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="d-server2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="d-func" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="d-gateway" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 12h6M15 12h6M12 3v6M12 15v6"/></symbol>
+<symbol id="d-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+<symbol id="d-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+<symbol id="d-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="d-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
+<symbol id="d-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+<symbol id="d-vnet" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></symbol>
+<symbol id="d-web" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="d-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+<symbol id="d-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+<symbol id="d-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="d-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></symbol>
+<symbol id="d-pe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+<symbol id="d-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="d-files" viewBox="0 0 24 24"><path d="M4 6l2-2h12l2 2v14H4z"/><path d="M4 10h16"/></symbol>
+<symbol id="d-package" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8"/></symbol>
+<symbol id="d-load" viewBox="0 0 24 24"><path d="M3 20l5-8 4 4 5-10 4 6"/></symbol>
+<symbol id="d-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+<symbol id="d-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<marker id="m-req" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#5cc8ff"/></marker>
+<marker id="m-evt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#f5b64a"/></marker>
+<marker id="m-pv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#8aa4ff"/></marker>
+<marker id="m-rt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#58d6a0"/></marker>
+<marker id="m-cf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#7f97b0"/></marker>
+<marker id="m-pl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1l8 4-8 4z" fill="#7f97b0"/></marker>
+<linearGradient id="dgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12304f"/><stop offset="1" stop-color="#0d2540"/></linearGradient><linearGradient id="dga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2f1c"/><stop offset="1" stop-color="#1f2a38"/></linearGradient>
+<style>.dg text{fill:#e8f1fb}.dg .m{fill:#a9c2da}.dg .eb{font-size:11.5px;font-weight:700;letter-spacing:.14em}.dg .e{fill:none;stroke-width:2}.dg .req{stroke:#5cc8ff;stroke-dasharray:6 6;animation:dgf 1.4s linear infinite}.dg .evt{stroke:#f5b64a;stroke-dasharray:7 5;animation:dgf 1.6s linear infinite}.dg .rt{stroke:#58d6a0;stroke-dasharray:2 5;stroke-linecap:round;animation:dgf 1.6s linear infinite}.dg .pv{stroke:#8aa4ff;stroke-dasharray:2 5;stroke-linecap:round}.dg .cf{stroke:#7f97b0;stroke-dasharray:2 5;stroke-linecap:round;stroke-width:1.6}.dg .pl{stroke:#7f97b0;stroke-dasharray:6 5;stroke-width:1.6}@keyframes dgf{to{stroke-dashoffset:-24}}@media (prefers-reduced-motion:reduce){.dg .req,.dg .evt,.dg .rt{animation:none}}</style></defs>
+<rect width="1240" height="800" rx="20" fill="#071a2d"/>
+<text x="620" y="44" font-size="26" font-weight="700" text-anchor="middle" class="" >Performance and observability baseline</text>
+<text x="620" y="70" font-size="14" font-weight="400" text-anchor="middle" class="m" >Pipeline-driven load tests, outbound-only telemetry and one place to read the results</text>
+<rect x="30" y="95" width="540" height="250" rx="20" fill="url(#dgc)" stroke="#2f6a8f" stroke-width="1.2"/>
+<use href="#d-pipeline" x="48" y="108" width="20" height="20" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="123" font-size="11.5" font-weight="700" text-anchor="start" class="eb" style="fill:#5cc8ff" >CI/CD · PIPELINES AND APPROVALS</text>
+<rect x="50" y="140" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-play" x="97.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Test-run pipeline</text>
+<text x="108.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >preflight · k6 · evaluate</text>
+<rect x="182" y="140" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-shield" x="229.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Approval gate</text>
+<text x="240.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >env checks</text>
+<rect x="314" y="140" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-server" x="361.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Load agent pool</text>
+<text x="372.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >dedicated agent</text>
+<rect x="446" y="140" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-cube" x="493.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="504.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >IaC pipeline</text>
+<text x="504.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >what-if · apply</text>
+<rect x="50" y="250" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-package" x="97.0" y="257" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="108.0" y="291" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Platform pipeline</text>
+<text x="108.0" y="306" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >validate · package</text>
+<rect x="182" y="250" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-package" x="229.0" y="257" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="240.0" y="291" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Artifact feed</text>
+<text x="240.0" y="306" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >collector package</text>
+<rect x="446" y="250" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-server" x="493.0" y="257" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="504.0" y="291" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Host agent pool</text>
+<text x="504.0" y="306" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >on the test host</text>
+<path d="M166 172H182" class="e evt" marker-end="url(#m-evt)"/>
+<path d="M298 172H314" class="e evt" marker-end="url(#m-evt)"/>
+<path d="M166 282H182" class="e evt" marker-end="url(#m-evt)"/>
+<path d="M298 282H446" class="e evt" marker-end="url(#m-evt)"/>
+<rect x="30" y="375" width="540" height="310" rx="20" fill="url(#dgc)" stroke="#3a5a9a" stroke-width="1.2"/>
+<use href="#d-server2" x="48" y="388" width="20" height="20" stroke="#8aa4ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="403" font-size="11.5" font-weight="700" text-anchor="start" class="eb" style="fill:#8aa4ff" >ON-PREM · OUTBOUND HTTPS ONLY</text>
+<rect x="50" y="420" width="240" height="120" rx="12" fill="#0a2238" stroke="#24506f" stroke-width="1.2"/>
+<use href="#d-shield" x="62" y="432" width="22" height="22" stroke="#58d6a0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="449" font-size="13" font-weight="650" text-anchor="start" class="" >Outbound 443 only</text>
+<text x="62" y="478" font-size="12" font-weight="400" text-anchor="start" class="m" >No inbound path from the cloud side.</text>
+<text x="62" y="498" font-size="12" font-weight="400" text-anchor="start" class="m" >Collectors push; nothing pulls.</text>
+<rect x="314" y="420" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-load" x="361.0" y="427" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372.0" y="461" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Load generator</text>
+<text x="372.0" y="476" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >k6 agent</text>
+<rect x="446" y="420" width="116" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-server" x="493.0" y="427" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="504.0" y="461" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Shared test env</text>
+<text x="504.0" y="476" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >app server pools</text>
+<rect x="314" y="540" width="116" height="64" rx="12" fill="#0c2742" stroke="#5a7088" stroke-width="1.2" stroke-dasharray="5 4"/>
+<use href="#d-db" x="361.0" y="547" width="22" height="22" stroke="#7f97b0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="372.0" y="581" font-size="12.5" font-weight="600" text-anchor="middle" class="" style="fill:#a9c2da" >DB receiver</text>
+<text x="372.0" y="596" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >planned</text>
+<rect x="446" y="540" width="116" height="64" rx="12" fill="#0c2742" stroke="#5a7088" stroke-width="1.2" stroke-dasharray="5 4"/>
+<use href="#d-eye" x="493.0" y="547" width="22" height="22" stroke="#7f97b0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="504.0" y="581" font-size="12.5" font-weight="600" text-anchor="middle" class="" style="fill:#a9c2da" >Host collector</text>
+<text x="504.0" y="596" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >planned</text>
+<path d="M430 452H446" class="e req" marker-end="url(#m-req)"/>
+<path d="M372 204V420" class="e evt" marker-end="url(#m-evt)"/>
+<path d="M504 314V420" class="e pv" marker-end="url(#m-pv)"/>
+<text x="386" y="380" font-size="11" font-weight="400" text-anchor="start" class="" ></text>
+<rect x="640" y="95" width="570" height="590" rx="20" fill="url(#dgc)" stroke="#2f6a8f" stroke-width="1.2"/>
+<use href="#d-cloud" x="658" y="108" width="20" height="20" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686" y="123" font-size="11.5" font-weight="700" text-anchor="start" class="eb" style="fill:#5cc8ff" >AZURE · CONTAINER APPS · POC</text>
+<rect x="660" y="140" width="120" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-key" x="709.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Key Vault</text>
+<text x="720.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >secrets, tokens</text>
+<rect x="820" y="140" width="120" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-lock" x="869.0" y="147" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="880.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Managed identity</text>
+<text x="880.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >secret access</text>
+<rect x="1080" y="140" width="120" height="64" rx="12" fill="#0c2742" stroke="#5a7088" stroke-width="1.2" stroke-dasharray="5 4"/>
+<use href="#d-user" x="1129.0" y="147" width="22" height="22" stroke="#7f97b0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1140.0" y="181" font-size="12.5" font-weight="600" text-anchor="middle" class="" style="fill:#a9c2da" >SSO</text>
+<text x="1140.0" y="196" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >target</text>
+<rect x="660" y="290" width="120" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-pe" x="709.0" y="297" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="720.0" y="331" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Ingest collector</text>
+<text x="720.0" y="346" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >bearer token</text>
+<rect x="820" y="240" width="240" height="200" rx="14" fill="url(#dga)" stroke="#f5b64a" stroke-width="1.6"/>
+<use href="#d-gauge" x="836" y="252" width="22" height="22" stroke="#f5b64a" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="868" y="269" font-size="13" font-weight="650" text-anchor="start" class="" style="fill:#f5b64a" >Observability stack</text>
+<text x="868" y="284" font-size="10.5" font-weight="400" text-anchor="start" class="m" >single container app</text>
+<rect x="836" y="300" width="100" height="34" rx="9" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<text x="886" y="322" font-size="12" font-weight="500" text-anchor="middle" class="" >Dashboards</text>
+<rect x="944" y="300" width="100" height="34" rx="9" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<text x="994" y="322" font-size="12" font-weight="500" text-anchor="middle" class="" >Metrics</text>
+<rect x="836" y="344" width="100" height="34" rx="9" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<text x="886" y="366" font-size="12" font-weight="500" text-anchor="middle" class="" >Logs</text>
+<rect x="944" y="344" width="100" height="34" rx="9" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<text x="994" y="366" font-size="12" font-weight="500" text-anchor="middle" class="" >Traces</text>
+<rect x="836" y="388" width="100" height="34" rx="9" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<text x="886" y="410" font-size="12" font-weight="500" text-anchor="middle" class="" >Profiles</text>
+<rect x="1080" y="250" width="120" height="64" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
+<use href="#d-files" x="1129.0" y="257" width="22" height="22" stroke="#5cc8ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1140.0" y="291" font-size="12.5" font-weight="600" text-anchor="middle" class="" >Dashboard DB</text>
+<text x="1140.0" y="306" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >persistent file share</text>
+<rect x="1080" y="370" width="120" height="64" rx="12" fill="#0c2742" stroke="#5a7088" stroke-width="1.2" stroke-dasharray="5 4"/>
+<use href="#d-db" x="1129.0" y="377" width="22" height="22" stroke="#7f97b0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1140.0" y="411" font-size="12.5" font-weight="600" text-anchor="middle" class="" style="fill:#a9c2da" >Long-term store</text>
+<text x="1140.0" y="426" font-size="10.5" font-weight="400" text-anchor="middle" class="m" >target</text>
+<path d="M740 204V290" class="e pv" marker-end="url(#m-pv)"/>
+<path d="M820 172H780" class="e pv" marker-end="url(#m-pv)"/>
+<path d="M780 322H820" class="e req" marker-end="url(#m-req)"/>
+<path d="M1060 282H1080" class="e req" marker-end="url(#m-req)"/>
+<path d="M1060 402H1080" class="e pl" marker-end="url(#m-pl)"/>
+<path d="M1140 204V228H1030V240" class="e pl" marker-end="url(#m-pl)"/>
+<rect x="750.0" y="213" width="80" height="22" rx="11" fill="#0a2238" stroke="#24506f"/>
+<text x="790" y="228" font-size="11" font-weight="500" text-anchor="middle" class="m" >OTLP/HTTP</text>
+<path d="M372 484V515H625V322H660" class="e req" marker-end="url(#m-req)"/>
+<path d="M562 572H605V338H660" class="e pl" marker-end="url(#m-pl)"/>
+<text x="632" y="430" font-size="11" font-weight="500" text-anchor="middle" class="m" transform="rotate(-90 632 430)">OTLP / HTTPS 443</text>
+<path d="M562 172H640" class="e evt" marker-end="url(#m-evt)"/>
+<rect x="574.0" y="149" width="54" height="22" rx="11" fill="#0a2238" stroke="#24506f"/>
+<text x="601" y="164" font-size="11" font-weight="500" text-anchor="middle" class="m" >deploy</text>
+<rect x="660" y="470" width="540" height="195" rx="14" fill="#0a2238" stroke="#24506f" stroke-width="1.2"/>
+<use href="#d-check" x="676" y="486" width="22" height="22" stroke="#58d6a0" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="708" y="503" font-size="13.5" font-weight="650" text-anchor="start" class="" >Acceptance, not just dashboards</text>
+<text x="676" y="534" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Runs are read-only by default and need approval to execute.</text>
+<text x="676" y="558" font-size="12.5" font-weight="400" text-anchor="start" class="m" >A run ends in a pass/fail evaluation against agreed thresholds.</text>
+<text x="676" y="582" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Platform changes are validated with what-if before apply.</text>
+<text x="676" y="606" font-size="12.5" font-weight="400" text-anchor="start" class="m" >POC note: only the dashboard database persists; metrics, logs</text>
+<text x="676" y="630" font-size="12.5" font-weight="400" text-anchor="start" class="m" >and traces are ephemeral until the long-term store is wired in.</text>
+<path d="M50 742 H88" class="e req" marker-end="url(#m-req)"/>
+<text x="98" y="746" font-size="12" font-weight="400" text-anchor="start" class="m" >Traffic and telemetry</text>
+<path d="M350 742 H388" class="e evt" marker-end="url(#m-evt)"/>
+<text x="398" y="746" font-size="12" font-weight="400" text-anchor="start" class="m" >Pipeline / approval flow</text>
+<path d="M650 742 H688" class="e pv" marker-end="url(#m-pv)"/>
+<text x="698" y="746" font-size="12" font-weight="400" text-anchor="start" class="m" >Secrets and identity</text>
+<path d="M950 742 H988" class="e pl" marker-end="url(#m-pl)"/>
+<text x="998" y="746" font-size="12" font-weight="400" text-anchor="start" class="m" >Planned</text>
+</svg>
