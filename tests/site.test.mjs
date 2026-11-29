@@ -109,9 +109,16 @@ test('cross-origin isolation headers are set', async () => {
   }
 });
 
-test('portrait carries no embedded metadata (EXIF, XMP, C2PA)', async () => {
-  const b = await readFile(new URL('../src/assets/portrait.jpg', import.meta.url));
-  for (const marker of ['c2pa', 'jumb', 'Exif', 'http://ns.adobe.com/xap']) {
-    assert.equal(b.includes(Buffer.from(marker)), false, marker);
+test('image assets carry no embedded provenance or camera metadata (EXIF, XMP, C2PA)', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const files = [
+    new URL('../src/assets/portrait.jpg', import.meta.url),
+    ...(await readdir(new URL('../src/diagrams/', import.meta.url))).map((f) => new URL(`../src/diagrams/${f}`, import.meta.url)),
+  ];
+  for (const f of files) {
+    const b = await readFile(f);
+    for (const marker of ['c2pa', 'jumb', 'Exif', 'http://ns.adobe.com/xap']) {
+      assert.equal(b.includes(Buffer.from(marker)), false, `${f.pathname.split('/').pop()}: ${marker}`);
+    }
   }
 });
