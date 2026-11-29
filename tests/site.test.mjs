@@ -82,3 +82,36 @@ test('build stamp placeholders are replaced and repo link present', async () => 
   assert.ok(!html.includes('{{BUILD_'));
   assert.ok(html.includes('github.com/Aurelumis-Labs/aurelumis-labs-site'));
 });
+
+test('CSP forbids inline styles and inline scripts', async () => {
+  const t = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
+  const csp = t.match(/Content-Security-Policy = "([^"]+)"/)[1];
+  assert.equal(/unsafe-inline|unsafe-eval/.test(csp), false);
+  assert.ok(/style-src 'self';/.test(csp));
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  assert.equal(/<style[\s>]/i.test(html), false, 'no <style> blocks');
+  assert.equal(/\sstyle="/.test(html), false, 'no style attributes');
+});
+
+test('page loads nothing from third-party hosts', async () => {
+  const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const css = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8');
+  const external = [...(html + css).matchAll(/(?:src|href)="(https?:\/\/[^"]+)"|url\((https?:\/\/[^)]+)\)/g)]
+    .map((m) => m[1] || m[2])
+    .filter((u) => !/linkedin\.com|github\.com/.test(u));
+  assert.deepEqual(external.filter((u) => !u.startsWith('mailto:')), []);
+});
+
+test('cross-origin isolation headers are set', async () => {
+  const t = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
+  for (const h of ['Cross-Origin-Opener-Policy', 'Cross-Origin-Embedder-Policy', 'Cross-Origin-Resource-Policy']) {
+    assert.ok(t.includes(h), h);
+  }
+});
+
+test('portrait carries no embedded metadata (EXIF, XMP, C2PA)', async () => {
+  const b = await readFile(new URL('../src/assets/portrait.jpg', import.meta.url));
+  for (const marker of ['c2pa', 'jumb', 'Exif', 'http://ns.adobe.com/xap']) {
+    assert.equal(b.includes(Buffer.from(marker)), false, marker);
+  }
+});

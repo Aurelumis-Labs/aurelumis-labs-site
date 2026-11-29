@@ -1,3 +1,6 @@
 # rule id	action	note
-# Tune accepted findings here, with a reason. Everything else fails the PR.
-10055	IGNORE	CSP style-src allows unsafe-inline because inline SVG diagrams carry their own style blocks
+# Accepted findings only, each with a reason. Everything else fails the PR.
+10015	IGNORE	HTML is deliberately revalidated on every load (max-age=0, must-revalidate); static assets are cached on purpose
+10049	IGNORE	The site is public static content; there is nothing user-specific to protect from caching
+10050	IGNORE	The site is public static content served through the Netlify CDN; retrieval from cache is expected
+90005	IGNORE	Sec-Fetch-* are request headers sent by real browsers; the ZAP spider does not send them, so this is a scanner artefact
