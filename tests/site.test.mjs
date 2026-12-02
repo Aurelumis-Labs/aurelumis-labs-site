@@ -30,7 +30,8 @@ test('ids are unique after de-duplicating shared SVG definitions', () => {
 });
 
 test('no inline scripts or inline event handlers (required by the CSP)', () => {
-  assert.equal(/<script(?![^>]*\ssrc=)[^>]*>/.test(html), false, 'inline <script> found');
+  // JSON-LD is inert data (never executed), so it is allowed; any other inline script is not.
+  assert.equal(/<script(?![^>]*(\ssrc=|application\/ld\+json))[^>]*>/.test(html), false, 'inline <script> found');
   assert.equal(/\son[a-z]+\s*=\s*["']/i.test(html.replace(/<svg[\s\S]*?<\/svg>/g, '')), false, 'inline handler found');
 });
 
@@ -98,7 +99,7 @@ test('page loads nothing from third-party hosts', async () => {
   const css = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8');
   const external = [...(html + css).matchAll(/(?:src|href)="(https?:\/\/[^"]+)"|url\((https?:\/\/[^)]+)\)/g)]
     .map((m) => m[1] || m[2])
-    .filter((u) => !/linkedin\.com|github\.com/.test(u));
+    .filter((u) => !/linkedin\.com|github\.com|^https:\/\/aurelumis-labs\.netlify\.app\//.test(u)); // own canonical URL is a reference, not a load
   assert.deepEqual(external.filter((u) => !u.startsWith('mailto:')), []);
 });
 

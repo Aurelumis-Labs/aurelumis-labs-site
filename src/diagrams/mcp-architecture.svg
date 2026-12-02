@@ -65,7 +65,7 @@
 <text x="404" y="320" font-size="15.5" font-weight="650" text-anchor="start" class="" style="fill:#8aa4ff">Registry</text>
 <text x="370" y="352" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Auto-discovers tool modules</text>
 <text x="370" y="376" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Single dispatch table</text>
-<text x="370" y="400" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Condensed tool schemas</text>
+<text x="370" y="400" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Capped, cleaned output</text>
 <text x="370" y="424" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Client-aware output format</text>
 <rect x="614" y="288" width="234" height="168" rx="14" fill="url(#ga)" stroke="#f5b64a" stroke-width="1.6"/>
 <use href="#i-shield" x="632" y="302" width="24" height="24" stroke="#f5b64a" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
