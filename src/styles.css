@@ -171,3 +171,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 html[data-theme="light"] body::before{background-image:linear-gradient(rgba(11,80,150,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(11,80,150,.07) 1px,transparent 1px)}
 @media(max-width:720px){body::before{background-size:26px 26px}}
 @media print{body::before{display:none}}
+
+.arch-points li.earlier{grid-column:1/-1;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
+.arch-points li.earlier:before{top:22px}
