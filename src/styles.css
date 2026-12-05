@@ -174,3 +174,27 @@ html[data-theme="light"] body::before{background-image:linear-gradient(rgba(11,8
 
 .arch-points li.earlier{grid-column:1/-1;margin-top:4px;padding-top:14px;border-top:1px solid var(--line)}
 .arch-points li.earlier:before{top:22px}
+
+.build-note .status-badge{vertical-align:-0.35em;margin-right:.5rem}
+
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url('/assets/fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2')}
+:root{--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.project-type{font-family:var(--font-mono);font-weight:600;letter-spacing:.08em}
+.project-tags span{font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.01em}
+.diagram .node{font-family:var(--font-mono);font-weight:600}
+
+#skills .toolkit-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:44px;align-items:start}
+@media(max-width:860px){#skills .toolkit-grid{grid-template-columns:1fr;gap:30px}}
+#skills h4{font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7cd6fc;margin:0 0 12px}
+#skills .competencies{list-style:none;padding:0;margin:0;display:grid;gap:13px}
+#skills .competencies li{display:flex;gap:10px;align-items:flex-start;color:#d4e6f6;font-size:15px;line-height:1.4}
+#skills .competencies li:before{content:"\25B9";color:var(--cyan);flex:none;font-weight:700}
+#skills .tgroup{margin-bottom:22px}
+#skills .tgroup:last-child{margin-bottom:0}
+#skills .pills{display:flex;flex-wrap:wrap;gap:7px}
+#skills .pills span{font-family:var(--font-mono);font-weight:500;font-size:11px;color:#bfdaf0;border:1px solid var(--line);border-radius:6px;padding:5px 9px;letter-spacing:.01em}
+html[data-theme="light"] #skills h4{color:#0a6aa8}
+html[data-theme="light"] #skills .competencies li{color:#243548}
+html[data-theme="light"] #skills .pills span{color:#35516b}
+
