@@ -101,7 +101,8 @@ export async function build() {
   await writeFile(join(dist, 'inline.css'), ext.css);
   const sha = (process.env.GITHUB_SHA || 'local').slice(0, 7);
   const date = new Date().toISOString().slice(0, 10);
-  html = html.replaceAll('{{BUILD_SHA}}', sha).replaceAll('{{BUILD_DATE}}', date);
+  const badge = `<svg xmlns="http://www.w3.org/2000/svg" width="150" height="20" role="img" aria-label="Deployed from commit ${sha} on ${date}" class="status-badge"><title>Deployed from commit ${sha} on ${date}</title><clipPath id="badge-clip"><rect width="150" height="20" rx="3"/></clipPath><g clip-path="url(#badge-clip)"><rect width="74" height="20" fill="#1b2a44"/><rect x="74" width="76" height="20" fill="#1f9d57"/></g><g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#ffffff"><text x="9" y="14">deployed</text><text x="83" y="14">${sha}</text></g></svg>`;
+  html = html.replaceAll('{{BUILD_SHA}}', sha).replaceAll('{{BUILD_DATE}}', date).replaceAll('{{STATUS_BADGE}}', badge);
   await writeFile(join(dist, 'index.html'), html);
   for (const f of ['styles.css', 'main.js', 'theme.js', 'robots.txt', 'sitemap.xml']) {
     await cp(join(src, f), join(dist, f));
