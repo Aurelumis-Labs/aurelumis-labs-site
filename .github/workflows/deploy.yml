@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ vars.SITE_URL || 'https://aurelumis-labs.netlify.app/' }}
+      url: ${{ vars.SITE_URL || 'https://portfolio.aurelumislabs.ca/' }}
     env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +36,7 @@ jobs:
         env:
           CONTENT_GUARD_TERMS: ${{ secrets.CONTENT_GUARD_TERMS }}
       - run: npm test
-      - name: Deploy to Netlify (production)
-        run: npx --yes netlify-cli@27.20.1 deploy --dir=dist --prod --message "${{ github.sha }}"
+      - name: Deploy to Cloudflare (production)
+        run: npx --yes wrangler@4.173.1 deploy
       - name: Smoke test (page and security headers)
-        run: node scripts/smoke.mjs "${{ vars.SITE_URL || 'https://aurelumis-labs.netlify.app/' }}"
+        run: node scripts/smoke.mjs "${{ vars.SITE_URL || 'https://portfolio.aurelumislabs.ca/' }}"

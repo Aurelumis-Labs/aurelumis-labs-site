@@ -2,8 +2,8 @@
 
 The Aurelumis Labs portfolio, built, checked and deployed as code.
 
-- **Live site:** https://aurelumis-labs.netlify.app/
-- **Stack:** plain HTML, CSS and a little JavaScript. A small dependency-free Node build script. Netlify is used only as a static host.
+- **Live site:** https://portfolio.aurelumislabs.ca/
+- **Stack:** plain HTML, CSS and a little JavaScript. A small dependency-free Node build script. Cloudflare (Workers static assets) is used only as a static host. Builds happen in GitHub Actions.
 
 ## How a change reaches production
 
@@ -11,7 +11,7 @@ The Aurelumis Labs portfolio, built, checked and deployed as code.
 flowchart LR
   PR[Pull request] --> CI[CI: build, lint, content guard, tests, Lighthouse, links]
   PR --> SEC[Security: gitleaks, CodeQL, dependency review]
-  PR --> PRV[Netlify deploy preview]
+  PR --> PRV[Cloudflare preview version]
   PRV --> ZAP[OWASP ZAP baseline scan]
   CI --> M{All checks green + review}
   SEC --> M
@@ -25,8 +25,8 @@ flowchart LR
 |---|---|---|
 | `ci.yml` | PR, push to `main` | `npm audit`, build, HTML validation, content guard, tests, Lighthouse thresholds, link check |
 | `security.yml` | PR, push, weekly | gitleaks (full history), CodeQL, dependency review |
-| `preview.yml` | PR | Netlify deploy preview, then OWASP ZAP baseline against the preview URL |
-| `deploy.yml` | push to `main` | Rebuild, test, `netlify deploy --prod`, smoke test of headers |
+| `preview.yml` | PR | Cloudflare preview version, then OWASP ZAP baseline against the preview URL |
+| `deploy.yml` | push to `main` | Rebuild, test, `wrangler deploy`, smoke test of headers |
 
 ## Local development
 
@@ -41,16 +41,17 @@ npx --yes serve dist   # or any static server, to look at the result
 ## Guard rails
 
 - **Content guard** (`scripts/content-guard.mjs`) fails the build on credentials, private IP ranges and GUIDs. Extra terms can be supplied privately through the `CONTENT_GUARD_TERMS` secret (one regular expression per line), so this public repo never lists them.
-- **Security headers** (CSP with no inline scripts, HSTS, nosniff and others) are defined in `netlify.toml` and asserted by tests and by the post-deploy smoke test.
+- **Security headers** (CSP with no inline scripts, HSTS, nosniff and others) are defined in `src/_headers` (shipped to `dist/_headers`, applied by Cloudflare) and asserted by tests and by the post-deploy smoke test.
 - **Actions are pinned to commit SHAs**, the default token is read-only, and Dependabot keeps both npm packages and Actions current.
 
 ## One-time setup (repository owner)
 
-1. Repository secrets: `NETLIFY_AUTH_TOKEN` (Netlify personal access token, short expiry), `NETLIFY_SITE_ID`, and optionally `CONTENT_GUARD_TERMS`.
+1. Repository secrets: `CLOUDFLARE_API_TOKEN` (an API token limited to deploying this one Worker; no account-wide or DNS permissions), `CLOUDFLARE_ACCOUNT_ID`, and optionally `CONTENT_GUARD_TERMS`.
 2. Repository variable (optional): `SITE_URL`.
+   In Cloudflare, attach the custom domain to the Worker and turn off Email Address Obfuscation and Rocket Loader (they inject scripts the CSP blocks).
 3. Environment `production` (Settings, Environments), optionally with a required reviewer.
 4. Branch protection on `main`: require a pull request, require the CI, Security and Preview checks, block force pushes.
-5. In Netlify, turn off automatic builds from Git for this site. Deploys come only from the pipeline.
+5. Deploys come only from the pipeline. Do not connect the Worker to Git builds in the Cloudflare dashboard.
 
 ## Licence
 

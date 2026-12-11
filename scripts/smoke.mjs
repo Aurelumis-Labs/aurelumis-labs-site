@@ -1,5 +1,5 @@
 // Post-deploy smoke test: page loads and the security headers are really being served.
-const url = process.argv[2] ?? process.env.SITE_URL ?? 'https://aurelumis-labs.netlify.app/';
+const url = process.argv[2] ?? process.env.SITE_URL ?? 'https://portfolio.aurelumislabs.ca/';
 const res = await fetch(url, { redirect: 'follow' });
 const body = await res.text();
 const need = ['content-security-policy', 'x-content-type-options', 'referrer-policy', 'strict-transport-security',

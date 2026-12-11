@@ -1,7 +1,8 @@
 name: Preview and DAST
 
-# Deploys each pull request to a Netlify deploy preview (0 credits on the Free plan),
+# Uploads each pull request as a Cloudflare Workers preview version (not deployed to production),
 # then runs an OWASP ZAP baseline scan against that preview URL.
+# Needs the Worker to exist already (the first production deploy creates it).
 
 on:
   pull_request:
@@ -19,8 +20,8 @@ jobs:
     name: Deploy preview
     runs-on: ubuntu-latest
     env:
-      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-      NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     outputs:
       url: ${{ steps.deploy.outputs.url }}
     steps:
@@ -35,10 +36,11 @@ jobs:
       - run: npm run build
       - name: Deploy preview
         id: deploy
-        if: env.NETLIFY_AUTH_TOKEN != ''
+        if: env.CLOUDFLARE_API_TOKEN != ''
         run: |
-          out=$(npx --yes netlify-cli@27.20.1 deploy --dir=dist --alias="pr-${{ github.event.number }}" --json)
-          url=$(echo "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).deploy_url))')
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler-output.ndjson"
+          npx --yes wrangler@4.173.1 versions upload --preview-alias "pr-${{ github.event.number }}"
+          url=$(node -e 'const fs=require("fs");const l=fs.readFileSync(process.env.WRANGLER_OUTPUT_FILE_PATH,"utf8").split("\n").filter(Boolean).map(JSON.parse).find((e)=>e.type==="version-upload");console.log((l&&(l.preview_alias_url||l.preview_url))||"")')
           echo "url=$url" >> "$GITHUB_OUTPUT"
       - name: Comment preview URL
         if: steps.deploy.outputs.url != ''

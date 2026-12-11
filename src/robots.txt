@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aurelumis-labs.netlify.app/sitemap.xml
+Sitemap: https://portfolio.aurelumislabs.ca/sitemap.xml
