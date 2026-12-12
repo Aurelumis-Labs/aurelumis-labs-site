@@ -4,3 +4,4 @@
 10049	IGNORE	The site is public static content; there is nothing user-specific to protect from caching
 10050	IGNORE	The site is public static content served through the Netlify CDN; retrieval from cache is expected
 90005	IGNORE	Sec-Fetch-* are request headers sent by real browsers; the ZAP spider does not send them, so this is a scanner artefact
+10094	IGNORE	Base64 matches on the data: favicon and binary assets (fonts, PDF); no sensitive data
