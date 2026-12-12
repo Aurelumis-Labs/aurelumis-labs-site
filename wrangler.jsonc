@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers static assets: serves dist/ (built by GitHub Actions) and applies dist/_headers.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aurelumis-labs-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

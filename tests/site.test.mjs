@@ -48,8 +48,8 @@ test('resume download link is a real file, not a script-generated blob', () => {
   assert.match(html, /href="\/assets\/Avinash_Padaki_Resume\.pdf"[^>]*data-resume/);
 });
 
-test('netlify.toml serves the required security headers', async () => {
-  const t = await readFile(join(root, 'netlify.toml'), 'utf8');
+test('_headers serves the required security headers', async () => {
+  const t = await readFile(join(root, 'src', '_headers'), 'utf8');
   for (const h of ['Content-Security-Policy', 'X-Content-Type-Options', 'Referrer-Policy', 'Strict-Transport-Security', 'Permissions-Policy']) {
     assert.ok(t.includes(h), `missing ${h}`);
   }
@@ -85,8 +85,8 @@ test('build stamp placeholders are replaced and repo link present', async () => 
 });
 
 test('CSP forbids inline styles and inline scripts', async () => {
-  const t = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
-  const csp = t.match(/Content-Security-Policy = "([^"]+)"/)[1];
+  const t = await readFile(new URL('../src/_headers', import.meta.url), 'utf8');
+  const csp = t.match(/Content-Security-Policy:\s*(.+)/)[1];
   assert.equal(/unsafe-inline|unsafe-eval/.test(csp), false);
   assert.ok(/style-src 'self';/.test(csp));
   const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
@@ -99,12 +99,12 @@ test('page loads nothing from third-party hosts', async () => {
   const css = await readFile(new URL('../dist/styles.css', import.meta.url), 'utf8');
   const external = [...(html + css).matchAll(/(?:src|href)="(https?:\/\/[^"]+)"|url\((https?:\/\/[^)]+)\)/g)]
     .map((m) => m[1] || m[2])
-    .filter((u) => !/linkedin\.com|github\.com|^https:\/\/aurelumis-labs\.netlify\.app\//.test(u)); // own canonical URL is a reference, not a load
+    .filter((u) => !/linkedin\.com|github\.com|^https:\/\/portfolio\.aurelumislabs\.ca\//.test(u)); // own canonical URL is a reference, not a load
   assert.deepEqual(external.filter((u) => !u.startsWith('mailto:')), []);
 });
 
 test('cross-origin isolation headers are set', async () => {
-  const t = await readFile(new URL('../netlify.toml', import.meta.url), 'utf8');
+  const t = await readFile(new URL('../src/_headers', import.meta.url), 'utf8');
   for (const h of ['Cross-Origin-Opener-Policy', 'Cross-Origin-Embedder-Policy', 'Cross-Origin-Resource-Policy']) {
     assert.ok(t.includes(h), h);
   }
@@ -154,4 +154,10 @@ test('theme toggle: light overrides are generated and the page stays inline-styl
   const styles = await readFile(join(root, 'dist', 'styles.css'), 'utf8');
   assert.match(styles, /html\[data-theme="light"\]\{[^}]*color-scheme:light/);
   assert.equal(/<style\b/.test(html) || /\sstyle=/.test(html), false);
+});
+
+test('_headers is shipped in dist unchanged, so the host applies the same headers', async () => {
+  const srcH = await readFile(new URL('../src/_headers', import.meta.url), 'utf8');
+  const distH = await readFile(new URL('../dist/_headers', import.meta.url), 'utf8');
+  assert.equal(distH, srcH);
 });
