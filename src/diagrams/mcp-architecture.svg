@@ -71,8 +71,8 @@
 <use href="#i-shield" x="632" y="302" width="24" height="24" stroke="#f5b64a" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="666" y="320" font-size="15.5" font-weight="650" text-anchor="start" class="" style="fill:#f5b64a">Policy and audit</text>
 <text x="632" y="352" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Risk-rated write policies</text>
-<text x="632" y="376" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Production writes blocked</text>
-<text x="632" y="400" font-size="12.5" font-weight="400" text-anchor="start" class="m" >unless approved (fail-closed)</text>
+<text x="632" y="376" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Writes limited to Dev/QA</text>
+<text x="632" y="400" font-size="12.5" font-weight="400" text-anchor="start" class="m" >and need approval</text>
 <text x="632" y="424" font-size="12.5" font-weight="400" text-anchor="start" class="m" >Append-only audit log</text>
 <rect x="876" y="288" width="234" height="168" rx="14" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
 <use href="#i-lock" x="894" y="302" width="24" height="24" stroke="#8aa4ff" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -163,5 +163,5 @@
 <rect x="993" y="884" width="117" height="60" rx="12" fill="#0c2742" stroke="#27496b" stroke-width="1.2"/>
 <use href="#i-db" x="1041.5" y="889" width="20" height="20" stroke="#5cc8ff" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="1051.5" y="931" font-size="12" font-weight="500" text-anchor="middle" class="" >Databases</text>
-<text x="600" y="990" font-size="13.5" font-weight="500" text-anchor="middle" class="m" >AI increases confidence, not risk: every call is policy-checked and audited, and production writes need approval.</text>
+<text x="600" y="990" font-size="13.5" font-weight="500" text-anchor="middle" class="m" >AI increases confidence, not risk: every call is policy-checked and audited, and writes need approval and are limited to Dev and QA.</text>
 </svg>

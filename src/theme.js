@@ -1,16 +1,10 @@
-// Sets the theme before first paint (loaded synchronously in <head>, same origin, so the CSP stays
-// script-src 'self'). Order of precedence: the visitor's saved choice, then their operating-system
-// preference on a first visit, then dark as the fallback.
+// Applies the saved look before first paint (loaded synchronously in <head>, same origin, so the CSP
+// stays script-src 'self'). First visit: Azure Blue, light, IBM Plex Sans.
 (function () {
-  var theme;
-  try {
-    var saved = localStorage.getItem('theme');
-    if (saved === 'light' || saved === 'dark') {
-      theme = saved;
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      theme = 'light';
-    }
-  } catch (e) { /* storage or matchMedia blocked: fall through to the default */ }
-  if (theme !== 'light' && theme !== 'dark') theme = 'dark';
-  document.documentElement.setAttribute('data-theme', theme);
+  var pick = { theme: ['light', 'dark'], skin: ['blue', 'olive'], font: ['plex', 'geist'] };
+  Object.keys(pick).forEach(function (key) {
+    var saved = null;
+    try { saved = localStorage.getItem(key); } catch (e) { /* storage blocked: use the default */ }
+    document.documentElement.setAttribute('data-' + key, pick[key].indexOf(saved) > -1 ? saved : pick[key][0]);
+  });
 })();
